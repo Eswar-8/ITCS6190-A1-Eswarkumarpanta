@@ -49,7 +49,7 @@ def main():
                 ROUND(AVG(fare)::numeric, 2) AS avg_fare 
             FROM trips 
             GROUP BY city 
-            ORDER BY avg_fare DESC;
+            ORDER BY city;
         """)
         by_city = [{"city": c, "avg_fare": float(a)} for (c, a) in cur.fetchall()]
 
@@ -61,7 +61,7 @@ def main():
                 minutes, 
                 fare 
             FROM trips 
-            ORDER BY minutes DESC 
+            ORDER BY minutes DESC, city ASC
             LIMIT %s;
         """, (TOP_N,))
 

@@ -9,13 +9,15 @@ This project sets up a multi-container stack using Docker Compose consisting of 
 
 Run the entire pipeline (cleans old volumes, builds images, runs containers, generates output):
 
+```make```
+
 launch using Docker Compose directly:
 
-```docker compose up```
+```docker compose up --build```
 
 stop containers:
 
-```docker compose down```
+```docker compose down -v```
 
 # Output
 
@@ -24,16 +26,16 @@ stop containers:
   "total_trips": 6,
   "avg_fare_by_city": [
     {
-      "city": "San Francisco",
-      "avg_fare": 20.25
+      "city": "Charlotte",
+      "avg_fare": 16.25
     },
     {
       "city": "New York",
       "avg_fare": 19.0
     },
     {
-      "city": "Charlotte",
-      "avg_fare": 16.25
+      "city": "San Francisco",
+      "avg_fare": 20.25
     }
   ],
   "top_by_minutes": [
